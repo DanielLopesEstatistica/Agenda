@@ -1,0 +1,34 @@
+
+```{r}
+library(tidyverse)
+library(shiny)
+library(DT)
+library(calendR)
+
+source("calendario.R")
+source("ui.R")
+source("server.R")
+
+
+shinyApp(ui, server)
+```
+
+```{r}
+# Vector of NA of the same length of the number of days of the year
+events <- rep(NA, 30)
+
+# Set the corresponding events
+events[1:10] <- "Trip"
+events[11:30] <- "cebola"
+
+events
+
+
+# Creating the calendar with a legend
+calendR(from = as.numeric(today()) - 4, to = as.numeric(today()) + 25,
+        special.days = events,
+        special.col = c("pink", "lightblue"),
+        legend.pos = "right") # Legend to the right
+```
+
+
