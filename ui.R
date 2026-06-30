@@ -4,8 +4,8 @@ ui = fluidPage(
   sidebarLayout(
     sidebarPanel(
       dateInput("data", "Data"),
-      textInput("hora", "Hora", "09:00"),
       textInput("evento", "Compromisso"),
+      textInput("cor", "Cor da Marcação"),
       actionButton("add", "Adicionar")
     ),
     

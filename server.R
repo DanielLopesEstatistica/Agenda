@@ -1,12 +1,14 @@
 server = function(input, output, session) {
   
-  calendario_principal = gerar_calendario()
+  calendario_principal = reactiveVal({
+    gerar_calendario()
+  })
   
   agenda = reactiveVal(
     data.frame(
       Data = character(),
-      Hora = character(),
       Evento = character(),
+      Cor = character(),
       stringsAsFactors = FALSE
     )
   )
@@ -14,16 +16,16 @@ server = function(input, output, session) {
   observeEvent(input$add, {
     
     nova = data.frame(
-      Data = as.character(input$data),
-      Hora = input$hora,
-      Evento = input$evento,
+      dias = as.numeric(input$data),
+      dias_especiais = input$evento,
+      cores = input$cor,
       stringsAsFactors = FALSE
     )
     
-    agenda(rbind(agenda(), nova))
+    calendario_principal(att_calendario(calendario_principal(), nova))
   })
   
   output$main_calendar = renderPlot({
-    plotar_calendario(calendario_principal)
+    plotar_calendario(calendario_principal())
   })
 }
